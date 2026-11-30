@@ -73,9 +73,7 @@ The workflow exports:
 
 ## Pipeline
 
-## Pipeline
-
-R
+.R
 ############################################################
 # RNA-seq Differential Expression Pipeline (DESeq2)
 # Dataset: GSE253495 (GEO)
