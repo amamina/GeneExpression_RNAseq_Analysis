@@ -71,14 +71,14 @@ The workflow exports:
 
 ---
 
-## Pipeline
-
-.R
-############################################################
+## Pipeline:
+```
 # RNA-seq Differential Expression Pipeline (DESeq2)
 # Dataset: GSE253495 (GEO)
 # Language: R (>=4.2)
 
+
+---
 # 0. SETUP
 
 # Install packages only if missing (safe reproducibility block)
@@ -341,8 +341,6 @@ cat("\nPipeline completed successfully!\n")
 
 
 
----
-
 ## Software and Packages
 
 * R (≥ 4.2)
@@ -359,8 +357,9 @@ cat("\nPipeline completed successfully!\n")
   <b>Dispersion estimates</b>
 </div>
 
----
+```
 
+---
 ## Outputs
 
 ### Differential Expression Results
