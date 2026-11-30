@@ -73,31 +73,19 @@ The workflow exports:
 
 ## Pipeline:
 
-# 0. SETUP
+# RNA-seq Differential Expression Pipeline (DESeq2)
 
-# Install packages only if missing
-packages <- c("DESeq2", "data.table", "ggplot2", "umap", "BiocManager")
+**Dataset:** GSE253495 (GEO)  
+**Language:** R (≥ 4.2)
 
-for (pkg in packages) {
-  if (!requireNamespace(pkg, quietly = TRUE)) {
-    install.packages(pkg)
-  }
-}
+---
 
-# Load libraries
-library(DESeq2)
-library(data.table)
-library(ggplot2)
-library(umap)
+## RNA-seq Analysis Pipeline
 
-# Set reproducibility seed
-set.seed(123)
-
-# Create output folders
-dir.create("results", showWarnings = FALSE)
-dir.create("figures", showWarnings = FALSE)
-
-
+```r
+# RNA-seq Differential Expression Pipeline (DESeq2)
+# Dataset: GSE253495 (GEO)
+# Language: R (>=4.2)
 
 
 # 0. SETUP
@@ -110,19 +98,6 @@ for (pkg in packages) {
     install.packages(pkg)
   }
 }
-
-# Load libraries
-library(DESeq2)
-library(data.table)
-library(ggplot2)
-library(umap)
-
-# Set reproducibility seed
-set.seed(123)
-
-# Create output folders
-dir.create("results", showWarnings = FALSE)
-dir.create("figures", showWarnings = FALSE)
 
 # Load libraries
 library(DESeq2)
@@ -139,7 +114,6 @@ dir.create("figures", showWarnings = FALSE)
 
 
 # 1. LOAD DATA FROM GEO
-
 
 cat("\nLoading RNA-seq count data...\n")
 
@@ -162,7 +136,6 @@ cat("Counts matrix loaded: ", dim(tbl), "\n")
 
 # 2. LOAD ANNOTATION
 
-
 annot_path <- paste(
   urld,
   "type=rnaseq_counts",
@@ -177,7 +150,6 @@ cat("Annotation loaded: ", dim(annot), "\n")
 
 
 # 3. DEFINE SAMPLE GROUPS
-
 
 # Example encoding string (YOU MUST MODIFY based on dataset)
 # 1 = case, 0 = control
@@ -199,7 +171,6 @@ print(table(gs))
 
 # 4. FILTER LOW EXPRESSION GENES
 
-
 cat("\nFiltering low-expression genes...\n")
 
 keep <- rowSums(tbl >= 10) >= min(table(gs))
@@ -219,14 +190,12 @@ dds <- DESeqDataSetFromMatrix(
 
 # 6. RUN DESEQ2 MODEL
 
-
 cat("\nRunning DESeq2...\n")
 
 dds <- DESeq(dds, test = "Wald", sfType = "poscount")
 
 
 # 7. EXTRACT RESULTS
-
 
 cat("\nExtracting results...\n")
 
@@ -255,7 +224,6 @@ cat("Top DE genes saved.\n")
 
 # 8. QC PLOTS
 
-
 cat("\nGenerating QC plots...\n")
 
 # Dispersion plot
@@ -265,16 +233,17 @@ dev.off()
 
 # Histogram of adjusted p-values
 pdf("figures/padj_histogram.pdf")
+
 hist(res$padj,
      breaks = seq(0, 1, length = 20),
      col = "grey",
      main = "Adjusted P-value Distribution",
      xlab = "padj")
+
 dev.off()
 
 
 # 9. VOLCANO PLOT
-
 
 cat("\nCreating volcano plot...\n")
 
@@ -351,7 +320,12 @@ plot(
   main = "UMAP Sample Clustering"
 )
 
-legend("topright", legend = levels(gs), col = 1:length(levels(gs)), pch = 20)
+legend(
+  "topright",
+  legend = levels(gs),
+  col = 1:length(levels(gs)),
+  pch = 20
+)
 
 dev.off()
 
@@ -366,14 +340,35 @@ write.csv(
 )
 
 
-# 13. SESSION INFO 
+# 13. SESSION INFO
 
-writeLines(capture.output(sessionInfo()),
-           "results/sessionInfo.txt")
+writeLines(
+  capture.output(sessionInfo()),
+  "results/sessionInfo.txt"
+)
 
 cat("\nPipeline completed successfully!\n")
+```
 
+---
 
+## Software and Packages
+
+* R (≥ 4.2)
+* DESeq2
+* data.table
+* ggplot2
+* umap
+
+---
+
+## Results and Visualizations
+
+<div align="center">
+  <img src="https://github.com/amamina/GeneExpression_RNAseq_Analysis/blob/280f18e9aab5d8c345cfa2bbce9fd5e637ae1d38/Results/plots/dispersion_plot.png?raw=true" width="300">
+  <br>
+  <b>Dispersion estimates</b>
+</div>
 
 ## Software and Packages
 
