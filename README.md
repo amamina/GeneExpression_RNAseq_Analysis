@@ -379,16 +379,6 @@ cat("\nPipeline completed successfully!\n")
 * umap
 
 ---
-
-<div align="center">
-  <img src="https://github.com/amamina/GeneExpression_RNAseq_Analysis/blob/280f18e9aab5d8c345cfa2bbce9fd5e637ae1d38/Results/plots/dispersion_plot.png?raw=true" width="300">
-  <br>
-  <b>Dispersion estimates</b>
-</div>
-
-```
-
----
 ## Outputs
 
 ### Differential Expression Results
