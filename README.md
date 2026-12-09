@@ -151,7 +151,6 @@ cat("Annotation loaded: ", dim(annot), "\n")
 
 # 3. DEFINE SAMPLE GROUPS
 
-# Example encoding string (YOU MUST MODIFY based on dataset)
 # 1 = case, 0 = control
 gsms <- "101010"
 sml <- strsplit(gsms, "")[[1]]
